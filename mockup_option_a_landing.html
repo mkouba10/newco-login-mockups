@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Option A: Card-Based Landing - Newco Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .btn-secondary {
+            padding: 0.5rem 1.2rem;
+            border: 2px solid #667eea;
+            background: transparent;
+            color: #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        /* Main Container */
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+        
+        .welcome-section h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .welcome-section p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Product Cards Container */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+        
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            transition: height 0.3s;
+        }
+        
+        .product-card.laz::before {
+            background: linear-gradient(90deg, #FF6B35, #FF8C42);
+        }
+        
+        .product-card.el::before {
+            background: linear-gradient(90deg, #4CAF50, #66BB6A);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .product-card:hover::before {
+            height: 100%;
+            opacity: 0.05;
+        }
+        
+        .product-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+        
+        .product-card.laz .product-icon {
+            background: linear-gradient(135deg, #FF6B35, #FF8C42);
+        }
+        
+        .product-card.el .product-icon {
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+        }
+        
+        .product-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .product-card .subtitle {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .product-list {
+            text-align: left;
+            margin: 1.5rem 0;
+            padding: 0 1rem;
+        }
+        
+        .product-list li {
+            list-style: none;
+            padding: 0.5rem 0;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+        
+        .product-list li::before {
+            content: '✓';
+            color: #4CAF50;
+            font-weight: bold;
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+        }
+        
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            margin-top: 1rem;
+        }
+        
+        .product-card.laz .btn-primary {
+            background: linear-gradient(135deg, #FF6B35, #FF8C42);
+        }
+        
+        .product-card.el .btn-primary {
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* SSO Section */
+        .sso-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .sso-section h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #333;
+            font-size: 1.3rem;
+        }
+        
+        .sso-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        
+        .sso-btn {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .sso-btn:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+            transform: translateY(-2px);
+        }
+        
+        .sso-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+        }
+        
+        /* Footer */
+        .footer {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        
+        /* Status Badge */
+        .status-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #4CAF50;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .welcome-section h1 {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+        
+        /* Modal for Demo */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .modal-content h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .modal-content p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">🎓 Cambium Learning</div>
+        <div class="header-actions">
+            <button class="btn-secondary" onclick="showHelp()">Help & Support</button>
+        </div>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1>Welcome to Your Learning Hub</h1>
+            <p>One place to access all your educational tools and resources. Choose your product below to get started.</p>
+        </div>
+        
+        <!-- Product Cards -->
+        <div class="products-grid">
+            <!-- LAZ Card -->
+            <div class="product-card laz" onclick="selectProduct('laz')">
+                <div class="product-icon">📚</div>
+                <h2>Learning A-Z</h2>
+                <p class="subtitle">Literacy & Reading Solutions</p>
+                <ul class="product-list">
+                    <li>Raz-Kids</li>
+                    <li>Raz-Plus</li>
+                    <li>Reading A-Z</li>
+                    <li>Foundations A-Z</li>
+                </ul>
+                <button class="btn-primary">Sign In to Learning A-Z</button>
+            </div>
+            
+            <!-- EL Card -->
+            <div class="product-card el" onclick="selectProduct('el')">
+                <div class="product-icon">🔬</div>
+                <h2>ExploreLearning</h2>
+                <p class="subtitle">Math & Science Simulations</p>
+                <ul class="product-list">
+                    <li>Gizmos</li>
+                    <li>Reflex</li>
+                    <li>Frax</li>
+                    <li>Science4Us</li>
+                </ul>
+                <button class="btn-primary">Sign In to ExploreLearning</button>
+            </div>
+        </div>
+        
+        <!-- SSO Section -->
+        <div class="sso-section">
+            <h3>Or sign in with your school account</h3>
+            <div class="sso-buttons">
+                <button class="sso-btn" onclick="ssoLogin('clever')">
+                    <div class="sso-icon" style="background: #4A90E2;">🔐</div>
+                    Clever
+                </button>
+                <button class="sso-btn" onclick="ssoLogin('classlink')">
+                    <div class="sso-icon" style="background: #00A8E1;">🔗</div>
+                    ClassLink
+                </button>
+                <button class="sso-btn" onclick="ssoLogin('google')">
+                    <div class="sso-icon" style="background: #4285F4;">G</div>
+                    Google
+                </button>
+                <button class="sso-btn" onclick="ssoLogin('canvas')">
+                    <div class="sso-icon" style="background: #E74C3C;">📖</div>
+                    Canvas
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2026 Cambium Learning Group. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms of Service</a>
+            <a href="#accessibility">Accessibility</a>
+            <a href="#support">Contact Support</a>
+        </div>
+    </div>
+    
+    <!-- Demo Modal -->
+    <div class="modal" id="demoModal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Product Selected</h3>
+            <p id="modalMessage">In production, this would redirect to the product login page.</p>
+            <button class="btn-primary" onclick="closeModal()" style="background: #667eea;">Close</button>
+        </div>
+    </div>
+    
+    <script>
+        function selectProduct(product) {
+            const modal = document.getElementById('demoModal');
+            const title = document.getElementById('modalTitle');
+            const message = document.getElementById('modalMessage');
+            
+            if (product === 'laz') {
+                title.textContent = 'Learning A-Z Selected';
+                message.textContent = 'Redirecting to Learning A-Z login... After login, you\'ll be prompted to link your ExploreLearning account for seamless navigation.';
+            } else {
+                title.textContent = 'ExploreLearning Selected';
+                message.textContent = 'Redirecting to ExploreLearning login... After login, you\'ll be prompted to link your Learning A-Z account for seamless navigation.';
+            }
+            
+            modal.classList.add('active');
+        }
+        
+        function ssoLogin(provider) {
+            const modal = document.getElementById('demoModal');
+            const title = document.getElementById('modalTitle');
+            const message = document.getElementById('modalMessage');
+            
+            title.textContent = provider.charAt(0).toUpperCase() + provider.slice(1) + ' SSO';
+            message.textContent = 'Redirecting to ' + provider + ' for authentication... You\'ll choose your product after successful SSO login.';
+            
+            modal.classList.add('active');
+        }
+        
+        function showHelp() {
+            const modal = document.getElementById('demoModal');
+            const title = document.getElementById('modalTitle');
+            const message = document.getElementById('modalMessage');
+            
+            title.textContent = 'Need Help?';
+            message.textContent = 'Contact support at support@cambiumlearning.com or call 1-800-XXX-XXXX for assistance with login or account linking.';
+            
+            modal.classList.add('active');
+        }
+        
+        function closeModal() {
+            document.getElementById('demoModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>

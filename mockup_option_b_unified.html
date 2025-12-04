@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Option B: Unified Experience with Session Awareness - Newco Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header with Bundle Bar */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .top-bar {
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .btn-logout {
+            padding: 0.5rem 1rem;
+            border: 1px solid #e0e0e0;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #666;
+        }
+        
+        .btn-logout:hover {
+            background: #f5f5f5;
+            border-color: #667eea;
+        }
+        
+        /* Bundle Bar */
+        .bundle-bar {
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+        }
+        
+        .product-tab {
+            padding: 0.6rem 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .product-tab:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .product-tab.active {
+            background: white;
+            color: #667eea;
+        }
+        
+        .product-tab .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4CAF50;
+        }
+        
+        .product-tab.inactive .status-dot {
+            background: #999;
+        }
+        
+        /* Main Container */
+        .container {
+            flex: 1;
+            padding: 3rem 2rem;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+        
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        /* Product Widget */
+        .product-widget {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-top: 4px solid;
+            position: relative;
+        }
+        
+        .product-widget.laz {
+            border-top-color: #FF6B35;
+        }
+        
+        .product-widget.el {
+            border-top-color: #4CAF50;
+        }
+        
+        .product-widget:hover {
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+            transform: translateY(-4px);
+        }
+        
+        .widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .widget-title {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .widget-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .product-widget.laz .widget-icon {
+            background: linear-gradient(135deg, #FF6B35, #FF8C42);
+        }
+        
+        .product-widget.el .widget-icon {
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+        }
+        
+        .widget-title h3 {
+            font-size: 1.3rem;
+            color: #333;
+        }
+        
+        .widget-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .widget-status.active {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+        
+        .widget-status.inactive {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+        
+        .widget-body {
+            margin-bottom: 1.5rem;
+        }
+        
+        .product-list {
+            list-style: none;
+        }
+        
+        .product-list li {
+            padding: 0.6rem 0;
+            color: #555;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .product-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .quick-link {
+            color: #667eea;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .quick-link:hover {
+            text-decoration: underline;
+        }
+        
+        .widget-action {
+            width: 100%;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .product-widget.laz .widget-action {
+            background: linear-gradient(135deg, #FF6B35, #FF8C42);
+        }
+        
+        .product-widget.el .widget-action {
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+        }
+        
+        .widget-action:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        /* Link Account Banner */
+        .link-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .link-banner-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .link-banner-content p {
+            opacity: 0.9;
+        }
+        
+        .btn-link {
+            padding: 0.8rem 2rem;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .btn-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        /* Recent Activity */
+        .recent-activity {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .recent-activity h3 {
+            font-size: 1.4rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+        
+        .activity-list {
+            list-style: none;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.3s;
+        }
+        
+        .activity-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .activity-icon.laz {
+            background: #FFE5DC;
+        }
+        
+        .activity-icon.el {
+            background: #E8F5E9;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-content strong {
+            color: #333;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+        
+        .activity-content span {
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .modal-header h3 {
+            font-size: 1.6rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .modal-header p {
+            color: #666;
+        }
+        
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input {
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .modal-actions button {
+            flex: 1;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .btn-primary-modal {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn-secondary-modal {
+            background: #f5f5f5;
+            color: #666;
+        }
+        
+        .btn-primary-modal:hover,
+        .btn-secondary-modal:hover {
+            transform: scale(1.02);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .bundle-bar {
+                flex-wrap: wrap;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .link-banner {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="top-bar">
+            <div class="logo">🎓 Cambium Learning</div>
+            <div class="user-info">
+                <div class="user-avatar">JS</div>
+                <span class="user-name">Jane Smith</span>
+                <button class="btn-logout" onclick="logout()">Log Out</button>
+            </div>
+        </div>
+        
+        <!-- Bundle Bar -->
+        <div class="bundle-bar">
+            <button class="product-tab active">
+                <span class="status-dot"></span>
+                Dashboard
+            </button>
+            <button class="product-tab" onclick="navigate('raz-plus')">
+                <span class="status-dot"></span>
+                Raz-Plus
+            </button>
+            <button class="product-tab inactive" onclick="showLinkPrompt('reflex')">
+                <span class="status-dot"></span>
+                Reflex (Link to access)
+            </button>
+            <button class="product-tab" onclick="navigate('reading-az')">
+                <span class="status-dot"></span>
+                Reading A-Z
+            </button>
+            <button class="product-tab inactive" onclick="showLinkPrompt('gizmos')">
+                <span class="status-dot"></span>
+                Gizmos (Link to access)
+            </button>
+        </div>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Hero -->
+        <div class="hero">
+            <h1>Welcome back, Jane! 👋</h1>
+            <p>Your unified learning dashboard • Last login: Today at 9:42 AM</p>
+        </div>
+        
+        <!-- Link Account Banner -->
+        <div class="link-banner">
+            <div class="link-banner-content">
+                <h3>🔗 Link Your ExploreLearning Account</h3>
+                <p>Access Reflex, Gizmos, and more with one-click navigation. Link your accounts now!</p>
+            </div>
+            <button class="btn-link" onclick="showLinkModal()">Link Account</button>
+        </div>
+        
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- LAZ Widget -->
+            <div class="product-widget laz">
+                <div class="widget-header">
+                    <div class="widget-title">
+                        <div class="widget-icon">📚</div>
+                        <div>
+                            <h3>Learning A-Z</h3>
+                        </div>
+                    </div>
+                    <span class="widget-status active">● Signed In</span>
+                </div>
+                <div class="widget-body">
+                    <ul class="product-list">
+                        <li>
+                            <span>Raz-Plus</span>
+                            <a href="#" class="quick-link" onclick="navigate('raz-plus')">Open →</a>
+                        </li>
+                        <li>
+                            <span>Reading A-Z</span>
+                            <a href="#" class="quick-link" onclick="navigate('reading-az')">Open →</a>
+                        </li>
+                        <li>
+                            <span>Raz-Kids</span>
+                            <a href="#" class="quick-link" onclick="navigate('raz-kids')">Open →</a>
+                        </li>
+                        <li>
+                            <span>Foundations A-Z</span>
+                            <a href="#" class="quick-link" onclick="navigate('foundations')">Open →</a>
+                        </li>
+                    </ul>
+                </div>
+                <button class="widget-action" onclick="navigate('laz-dashboard')">Go to LAZ Dashboard</button>
+            </div>
+            
+            <!-- EL Widget -->
+            <div class="product-widget el">
+                <div class="widget-header">
+                    <div class="widget-title">
+                        <div class="widget-icon">🔬</div>
+                        <div>
+                            <h3>ExploreLearning</h3>
+                        </div>
+                    </div>
+                    <span class="widget-status inactive">○ Not Linked</span>
+                </div>
+                <div class="widget-body">
+                    <ul class="product-list">
+                        <li>
+                            <span>Reflex</span>
+                            <span style="color: #999; font-size: 0.85rem;">Link account</span>
+                        </li>
+                        <li>
+                            <span>Gizmos</span>
+                            <span style="color: #999; font-size: 0.85rem;">Link account</span>
+                        </li>
+                        <li>
+                            <span>Frax</span>
+                            <span style="color: #999; font-size: 0.85rem;">Link account</span>
+                        </li>
+                        <li>
+                            <span>Science4Us</span>
+                            <span style="color: #999; font-size: 0.85rem;">Link account</span>
+                        </li>
+                    </ul>
+                </div>
+                <button class="widget-action" onclick="showLinkModal()">Link ExploreLearning Account</button>
+            </div>
+        </div>
+        
+        <!-- Recent Activity -->
+        <div class="recent-activity">
+            <h3>📊 Recent Activity Across Products</h3>
+            <ul class="activity-list">
+                <li class="activity-item">
+                    <div class="activity-icon laz">📚</div>
+                    <div class="activity-content">
+                        <strong>Assigned new reading level in Raz-Plus</strong>
+                        <span>2 hours ago • Learning A-Z</span>
+                    </div>
+                </li>
+                <li class="activity-item">
+                    <div class="activity-icon laz">📖</div>
+                    <div class="activity-content">
+                        <strong>5 students completed assignments</strong>
+                        <span>5 hours ago • Reading A-Z</span>
+                    </div>
+                </li>
+                <li class="activity-item">
+                    <div class="activity-icon el">🔬</div>
+                    <div class="activity-content">
+                        <strong>Link your ExploreLearning account to see activity</strong>
+                        <span><a href="#" onclick="showLinkModal()" style="color: #667eea;">Link now →</a></span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Link Account Modal -->
+    <div class="modal" id="linkModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🔗 Link ExploreLearning Account</h3>
+                <p>Enter your ExploreLearning credentials to link your accounts for seamless navigation</p>
+            </div>
+            <form class="modal-form" onsubmit="linkAccount(event)">
+                <div class="form-group">
+                    <label for="el-username">ExploreLearning Username</label>
+                    <input type="text" id="el-username" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label for="el-password">ExploreLearning Password</label>
+                    <input type="password" id="el-password" placeholder="Enter your password" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary-modal" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-primary-modal">Link Account</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Action Modal -->
+    <div class="modal" id="actionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="actionTitle">Action</h3>
+                <p id="actionMessage">Message</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary-modal" onclick="closeActionModal()" style="width: 100%;">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showLinkModal() {
+            document.getElementById('linkModal').classList.add('active');
+        }
+        
+        function closeModal() {
+            document.getElementById('linkModal').classList.remove('active');
+        }
+        
+        function closeActionModal() {
+            document.getElementById('actionModal').classList.remove('active');
+        }
+        
+        function showAction(title, message) {
+            document.getElementById('actionTitle').textContent = title;
+            document.getElementById('actionMessage').textContent = message;
+            document.getElementById('actionModal').classList.add('active');
+        }
+        
+        function linkAccount(event) {
+            event.preventDefault();
+            closeModal();
+            showAction('✅ Account Linked!', 'Your ExploreLearning account has been successfully linked. You can now access all EL products with one click!');
+            
+            // Update UI to show linked status
+            setTimeout(() => {
+                document.querySelector('.product-widget.el .widget-status').classList.remove('inactive');
+                document.querySelector('.product-widget.el .widget-status').classList.add('active');
+                document.querySelector('.product-widget.el .widget-status').innerHTML = '● Signed In';
+                document.querySelector('.link-banner').style.display = 'none';
+            }, 2000);
+        }
+        
+        function navigate(product) {
+            showAction('Navigating...', `Opening ${product}... In production, this would use a hand-off token to provide seamless access without re-authentication.`);
+        }
+        
+        function showLinkPrompt(product) {
+            showAction('Link Required', `To access ${product}, please link your ExploreLearning account first. This only takes a moment!`);
+            setTimeout(() => {
+                closeActionModal();
+                showLinkModal();
+            }, 2000);
+        }
+        
+        function logout() {
+            showAction('Logging Out...', 'You are being logged out of all products. See you next time!');
+        }
+    </script>
+</body>
+</html>
